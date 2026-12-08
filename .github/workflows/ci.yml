@@ -58,4 +58,4 @@ jobs:
           push: true
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/flaskapp:latest
-            ghcr.io/${{ github.repository_owner }}/flaskapp:latest
+            ghcr.io/razzy21/flaskapp:latest
