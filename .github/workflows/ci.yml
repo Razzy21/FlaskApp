@@ -59,3 +59,21 @@ jobs:
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/flaskapp:latest
             ghcr.io/razzy21/flaskapp:latest
+
+  notify-failure:
+    needs: [test]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send email if tests fail
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: "CI failed: ${{ github.repository }}"
+          to: atikurafeeq15@gmail.com
+          from: GitHub Actions <${{ secrets.MAIL_USERNAME }}>
+          body: "Tests failed on commit ${{ github.sha }}. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
